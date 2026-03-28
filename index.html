@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniimalCorner — Where Your Pets' Dreams Come True ✨</title>
+  <meta name="description" content="Premium products for dogs, cats & rabbits. Free shipping on all orders. Join 10,000+ happy pet parents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       CSS CUSTOM PROPERTIES
+    =========================== */
+    :root {
+      --turquoise: #00BCD4;
+      --turquoise-dark: #0097A7;
+      --turquoise-light: #E8F8FC;
+      --turquoise-mid: #B2EBF2;
+      --dark: #111111;
+      --dark-card: #2A4A4A;
+      --white: #FFFFFF;
+      --orange: #FF6B35;
+      --red: #E53935;
+      --gray-text: #555555;
+      --gray-light: #F5F5F5;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.08);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.12);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.16);
+      --shadow-turq: 0 8px 32px rgba(0,188,212,0.35);
+      --font-display: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; outline: none; }
+    ul { list-style: none; }
+
+    /* ===========================
+       UTILITY
+    =========================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--dark);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-text);
+      margin-top: 10px;
+      font-weight: 400;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.18);
+      opacity: 0;
+      border-radius: inherit;
+      transition: opacity var(--transition);
+    }
+
+    .btn:hover::after { opacity: 1; }
+    .btn:hover { transform: translateY(-2px) scale(1.03); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(0,188,212,0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--turquoise-dark);
+      box-shadow: var(--shadow-turq);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 2.5px solid var(--dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    /* Scroll animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===========================
+       1. ANNOUNCEMENT BAR
+    =========================== */
+    #announcement-bar {
+      background: var(--turquoise);
+      color: var(--white);
+      padding: 10px 24px;
+      position: relative;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .announce-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .announce-track {
+      overflow: hidden;
+      flex: 1;
+      text-align: center;
+    }
+
+    .announce-slides {
+      display: inline-flex;
+      animation: announceSlide 12s ease-in-out infinite;
+    }
+
+    .announce-slide {
+      min-width: 100vw;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding: 0 20px;
+    }
+
+    @keyframes announceSlide {
+      0%, 28%    { transform: translateX(0); }
+      33%, 61%   { transform: translateX(-100vw); }
+      66%, 94%   { transform: translateX(-200vw); }
+      99%, 100%  { transform: translateX(0); }
+    }
+
+    .announce-close {
+      position: absolute;
+      right: 0;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      color: var(--white);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+
+    .announce-close:hover { background: rgba(255,255,255,0.4); }
+
+    /* ===========================
+       2. NAVIGATION
+    =========================== */
+    #navbar {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      transition: box-shadow var(--transition);
+      border-bottom: 1px solid transparent;
+    }
+
+    #navbar.scrolled {
+      box-shadow: 0 2px 24px rgba(0,0,0,0.1);
+      border-bottom-color: #eee;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--turquoise);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(0,188,212,0.35);
+    }
+
+    .logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+
+    .logo-text span { color: var(--turquoise); }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--turquoise);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--turquoise); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--turquoise-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all var(--transition);
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-icon-btn:hover {
+      background: var(--turquoise);
+      transform: scale(1.08);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--orange);
+      color: white;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      font-size: 0.88rem;
+    }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--turquoise-light);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .nav-hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+
+    .nav-hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .nav-mobile {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-top: 1px solid #eee;
+      padding: 16px 24px;
+      gap: 4px;
+      box-shadow: var(--shadow-md);
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 998;
+      animation: mobileMenuIn 0.25s ease;
+    }
+
+    @keyframes mobileMenuIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      padding: 12px 16px;
+      font-weight: 600;
+      color: var(--dark);
+      border-radius: 10px;
+      transition: all var(--transition);
+    }
+
+    .nav-mobile a:hover {
+      background: var(--turquoise-light);
+      color: var(--turquoise);
+    }
+
+    /* ===========================
+       3. HERO SECTION
+    =========================== */
+    #hero {
+      background: var(--white);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative blobs */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #E8F8FC 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-left { animation: heroFadeUp 0.9s ease both; }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--turquoise-light);
+      color: var(--turquoise-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      border: 1.5px solid var(--turquoise-mid);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline .accent {
+      color: var(--turquoise);
+      display: block;
+    }
+
+    .hero-subtext {
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      max-width: 440px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    .stars {
+      display: flex;
+      gap: 2px;
+      font-size: 1rem;
+    }
+
+    /* Hero Right - Illustration */
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: heroFadeUp 0.9s 0.2s ease both;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--turquoise-light) 0%, var(--turquoise-mid) 40%, #80DEEA 100%);
+      border-radius: 40% 60% 50% 60% / 60% 40% 60% 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,188,212,0.2);
+      animation: morphBlob 8s ease-in-out infinite;
+    }
+
+    @keyframes morphBlob {
+      0%   { border-radius: 40% 60% 50% 60% / 60% 40% 60% 40%; }
+      33%  { border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%; }
+      66%  { border-radius: 30% 70% 40% 60% / 70% 30% 70% 30%; }
+      100% { border-radius: 40% 60% 50% 60% / 60% 40% 60% 40%; }
+    }
+
+    .hero-central-emoji {
+      font-size: 6rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.12));
+      animation: bobCenter 3s ease-in-out infinite;
+    }
+
+    @keyframes bobCenter {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    /* Floating emoji orbs */
+    .float-emoji {
+      position: absolute;
+      font-size: 2.2rem;
+      background: var(--white);
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .float-dog  { top: 6%; left: -8%; animation: float1 4s ease-in-out infinite; }
+    .float-cat  { bottom: 8%; right: -6%; animation: float2 3.5s ease-in-out infinite 0.5s; }
+    .float-bunny { top: 48%; right: -12%; animation: float3 5s ease-in-out infinite 1s; }
+    .float-bone  { top: 16%; right: 4%; animation: float1 4.5s ease-in-out infinite 0.8s; }
+    .float-heart { bottom: 18%; left: -4%; animation: float2 3.8s ease-in-out infinite 0.3s; }
+
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-8deg); }
+    }
+
+    @keyframes float3 {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(10px) rotate(5deg); }
+    }
+
+    /* ===========================
+       4. MARQUEE STRIP
+    =========================== */
+    #marquee-strip {
+      background: var(--turquoise);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 20s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 24px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       5. CATEGORIES SECTION
+    =========================== */
+    #categories {
+      padding: 96px 0;
+      background: var(--white);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .category-card {
+      background: var(--dark-card);
+      border-radius: var(--radius);
+      padding: 48px 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: 2.5px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 100%, rgba(0,188,212,0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .category-card:hover {
+      transform: scale(1.03);
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 4px rgba(0,188,212,0.12), var(--shadow-lg);
+    }
+
+    .category-card:hover::before { opacity: 1; }
+
+    .cat-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+      transition: transform var(--transition);
+    }
+
+    .category-card:hover .cat-emoji { transform: scale(1.1) translateY(-4px); }
+
+    .cat-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cat-count {
+      display: inline-block;
+      background: var(--turquoise);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .cat-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    /* ===========================
+       6. FEATURED PRODUCTS
+    =========================== */
+    #products {
+      padding: 96px 0;
+      background: var(--turquoise-light);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all var(--transition);
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-img {
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-emoji {
+      font-size: 3.5rem;
+      transition: transform var(--transition);
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.1));
+    }
+
+    .product-card:hover .product-img-emoji { transform: scale(1.15) rotate(-5deg); }
+
+    /* Product image gradients */
+    .prod-grad-1 { background: linear-gradient(135deg, #FFECB3, #FFE082); }
+    .prod-grad-2 { background: linear-gradient(135deg, #C8E6C9, #A5D6A7); }
+    .prod-grad-3 { background: linear-gradient(135deg, #FFCCBC, #FFAB91); }
+    .prod-grad-4 { background: linear-gradient(135deg, #E1BEE7, #CE93D8); }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-save { background: var(--orange); color: var(--white); }
+    .badge-new  { background: var(--turquoise); color: var(--white); }
+    .badge-best { background: var(--dark); color: var(--white); }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .wishlist-btn:hover {
+      background: #FFE0E0;
+      transform: scale(1.15);
+    }
+
+    .wishlist-btn.active { background: #FFE0E0; }
+
+    .product-info {
+      padding: 16px 18px 20px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-pricing {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .price-current {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .price-old {
+      font-size: 0.88rem;
+      color: #aaa;
+      text-decoration: line-through;
+    }
+
+    .price-save {
+      font-size: 0.75rem;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .add-cart-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--turquoise-dark);
+      transform: scale(1.02);
+    }
+
+    .add-cart-btn:active { transform: scale(0.98); }
+
+    .add-cart-btn.added {
+      background: #4CAF50;
+    }
+
+    /* Ripple */
+    .ripple-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      transform: scale(0);
+      animation: rippleAnim 0.6s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* ===========================
+       7. TRUST BADGES
+    =========================== */
+    #trust {
+      padding: 72px 0;
+      background: var(--white);
+      border-top: 1px solid rgba(0,188,212,0.12);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .trust-item {
+      text-align: center;
+      padding: 32px 20px;
+      border-radius: var(--radius);
+      background: var(--turquoise-light);
+      border: 1.5px solid var(--turquoise-mid);
+      transition: all var(--transition);
+    }
+
+    .trust-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-turq);
+      border-color: var(--turquoise);
+    }
+
+    .trust-icon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .trust-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .trust-desc {
+      font-size: 0.84rem;
+      color: var(--gray-text);
+      line-height: 1.5;
+    }
+
+    /* ===========================
+       8. TESTIMONIALS
+    =========================== */
+    #testimonials {
+      padding: 96px 0;
+      background: var(--turquoise-light);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      border: 1.5px solid transparent;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--turquoise-mid);
+    }
+
+    .test-stars {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .test-quote {
+      font-size: 1rem;
+      color: var(--dark);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .test-quote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--turquoise);
+      opacity: 0.2;
+      position: absolute;
+      top: -20px;
+      left: -8px;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .test-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .avatar-s { background: linear-gradient(135deg, #FF6B35, #FF8C00); }
+    .avatar-t { background: linear-gradient(135deg, #00BCD4, #0097A7); }
+    .avatar-l { background: linear-gradient(135deg, #9C27B0, #673AB7); }
+
+    .test-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--dark);
+    }
+
+    .test-role {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+    }
+
+    /* ===========================
+       9. NEWSLETTER
+    =========================== */
+    #newsletter {
+      padding: 96px 0;
+      background: linear-gradient(135deg, #00BCD4 0%, #0097A7 50%, #006064 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative floating paws */
+    .paw-bg {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .paw-1 { top: 10%; left: 5%; animation: rotatePaw 12s linear infinite; }
+    .paw-2 { top: 20%; right: 8%; font-size: 2rem; animation: rotatePaw 8s linear infinite reverse; }
+    .paw-3 { bottom: 15%; left: 12%; font-size: 4rem; animation: rotatePaw 15s linear infinite; }
+    .paw-4 { bottom: 10%; right: 5%; font-size: 2.5rem; animation: rotatePaw 10s linear infinite reverse; }
+    .paw-5 { top: 50%; left: 40%; font-size: 1.8rem; animation: rotatePaw 20s linear infinite; }
+
+    @keyframes rotatePaw {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .newsletter-inner {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: var(--white);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .newsletter-sub {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto 16px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 16px 20px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: all var(--transition);
+      backdrop-filter: blur(4px);
+    }
+
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.6); }
+    .newsletter-input:focus {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .newsletter-btn {
+      padding: 16px 28px;
+      background: var(--white);
+      color: var(--turquoise-dark);
+      border: none;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+
+    .newsletter-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .newsletter-fine {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ===========================
+       10. FOOTER
+    =========================== */
+    #footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 72px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand .logo-text { color: var(--white); }
+    .footer-brand .logo-text span { color: var(--turquoise); }
+
+    .footer-tagline {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      margin: 14px 0 24px;
+      line-height: 1.6;
+      max-width: 220px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .social-link:hover {
+      background: var(--turquoise);
+      transform: translateY(-3px);
+    }
+
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--turquoise);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links a::before {
+      content: '→';
+      font-size: 0.75rem;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-links a:hover::before { opacity: 1; transform: translateX(0); }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .contact-item .ci-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    .contact-item a { color: var(--turquoise); text-decoration: none; }
+    .contact-item a:hover { color: var(--white); }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.82rem;
+    }
+
+    .footer-love {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+    }
+
+    .footer-love span { color: #E53935; }
+
+    .payment-icons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .payment-icon {
+      background: rgba(255,255,255,0.08);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ===========================
+       SCROLL TO TOP
+    =========================== */
+    #scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      background: var(--turquoise);
+      color: var(--white);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-turq);
+      transition: all var(--transition);
+      opacity: 0;
+      transform: translateY(16px);
+      border: none;
+      z-index: 500;
+    }
+
+    #scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #scroll-top:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-4px);
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-icon-btn:not(.cart-btn) { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 0;
+        gap: 40px;
+      }
+
+      .hero-subtext { margin: 0 auto 32px; }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-proof { justify-content: center; }
+
+      .hero-illustration { max-width: 320px; }
+
+      .float-bunny { display: none; }
+
+      .category-grid { grid-template-columns: 1fr; gap: 16px; }
+      .category-card { padding: 36px 24px; }
+
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .testimonial-grid { grid-template-columns: 1fr; }
+
+      .newsletter-form { flex-direction: column; align-items: stretch; }
+      .newsletter-btn { width: 100%; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .section-head { margin-bottom: 36px; }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+
+      .hero-headline { font-size: 3rem; }
+
+      .announce-slide { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================
+       1. ANNOUNCEMENT BAR
+  ========================= -->
+  <div id="announcement-bar">
+    <div class="announce-inner">
+      <div class="announce-track">
+        <div class="announce-slides">
+          <div class="announce-slide">🐉 Today Only !! Free Shipping on all orders!! Limited Time Only 🎉</div>
+          <div class="announce-slide">🐾 New Arrivals Every Week — Shop Now!</div>
+          <div class="announce-slide">🐶 Happy Pets, Happy You — Join 10,000+ Pet Parents</div>
+        </div>
+      </div>
+      <button class="announce-close" onclick="this.closest('#announcement-bar').style.display='none'" aria-label="Close announcement">×</button>
+    </div>
+  </div>
+
+  <!-- ========================
+       2. NAVIGATION
+  ========================= -->
+  <header id="navbar">
+    <div class="container">
+      <nav class="nav-inner">
+        <!-- Logo -->
+        <a href="#" class="nav-logo">
+          <div class="logo-icon">🐾</div>
+          <span class="logo-text">Aniimal<span>Corner</span></span>
+        </a>
+
+        <!-- Nav Links -->
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#products">Shop</a></li>
+          <li><a href="#categories">About</a></li>
+          <li><a href="#testimonials">Blog</a></li>
+          <li><a href="#newsletter">Contact</a></li>
+        </ul>
+
+        <!-- Actions -->
+        <div class="nav-actions">
+          <button class="nav-icon-btn" aria-label="Search">🔍</button>
+          <button class="nav-icon-btn" aria-label="Wishlist">♡</button>
+          <button class="nav-icon-btn cart-btn" aria-label="Cart" style="position:relative">
+            🛒
+            <span class="cart-badge" id="cart-count">3</span>
+          </button>
+          <a href="#products" class="btn btn-primary nav-cta">Shop Now</a>
+          <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="nav-mobile" id="mobile-menu">
+      <a href="#">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#categories">About</a>
+      <a href="#testimonials">Blog</a>
+      <a href="#newsletter">Contact</a>
+    </div>
+  </header>
+
+  <!-- ========================
+       3. HERO SECTION
+  ========================= -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Left -->
+        <div class="hero-left">
+          <div class="hero-eyebrow">✨ New Collection 2024</div>
+          <h1 class="hero-headline">
+            EVERYTHING<br>
+            <span class="accent">YOUR PET</span>
+            DESERVES 🐾
+          </h1>
+          <p class="hero-subtext">
+            Premium products for dogs, cats & rabbits. Curated by pet lovers,
+            approved by vets. Free shipping on all orders!
+          </p>
+          <div class="hero-buttons">
+            <a href="#products" class="btn btn-primary">🛒 Shop Now</a>
+            <a href="#categories" class="btn btn-outline">Explore Collections</a>
+          </div>
+          <div class="hero-proof">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <span>Trusted by <strong>10,000+</strong> pet parents</span>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="hero-right">
+          <div class="hero-illustration">
+            <span class="hero-central-emoji">🐶</span>
+            <!-- Floating emojis -->
+            <div class="float-emoji float-dog">🐶</div>
+            <div class="float-emoji float-cat">🐱</div>
+            <div class="float-emoji float-bunny">🐰</div>
+            <div class="float-emoji float-bone">🦴</div>
+            <div class="float-emoji float-heart">❤️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       4. MARQUEE STRIP
+  ========================= -->
+  <div id="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Repeated twice for seamless loop -->
+      <div class="marquee-item">🐾 FREE SHIPPING<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🎁 GIFT WRAPPING<span class="marquee-dot"></span></div>
+      <div class="marquee-item">⭐ 5-STAR REVIEWS<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🔄 FREE RETURNS<span class="marquee-dot"></span></div>
+      <div class="marquee-item">💳 SECURE PAYMENT<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🐶 PET APPROVED<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🚚 FAST DELIVERY<span class="marquee-dot"></span></div>
+      <div class="marquee-item">💚 VET APPROVED<span class="marquee-dot"></span></div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="marquee-item">🐾 FREE SHIPPING<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🎁 GIFT WRAPPING<span class="marquee-dot"></span></div>
+      <div class="marquee-item">⭐ 5-STAR REVIEWS<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🔄 FREE RETURNS<span class="marquee-dot"></span></div>
+      <div class="marquee-item">💳 SECURE PAYMENT<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🐶 PET APPROVED<span class="marquee-dot"></span></div>
+      <div class="marquee-item">🚚 FAST DELIVERY<span class="marquee-dot"></span></div>
+      <div class="marquee-item">💚 VET APPROVED<span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- ========================
+       5. CATEGORIES SECTION
+  ========================= -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">SHOP BY PET</h2>
+        <p class="section-subtitle">Find everything your furry friend needs in one place</p>
+      </div>
+
+      <div class="category-grid">
+        <div class="category-card reveal reveal-delay-1">
+          <span class="cat-emoji">🐶</span>
+          <div class="cat-title">Dogs</div>
+          <span class="cat-count">200+ Products</span>
+          <p class="cat-desc">From cozy beds to interactive toys, everything your pup dreams of!</p>
+        </div>
+
+        <div class="category-card reveal reveal-delay-2">
+          <span class="cat-emoji">🐱</span>
+          <div class="cat-title">Cats</div>
+          <span class="cat-count">150+ Products</span>
+          <p class="cat-desc">Luxurious treats and playtime essentials for your purr-fect companion.</p>
+        </div>
+
+        <div class="category-card reveal reveal-delay-3">
+          <span class="cat-emoji">🐰</span>
+          <div class="cat-title">Rabbits</div>
+          <span class="cat-count">80+ Products</span>
+          <p class="cat-desc">Hop into happiness with premium care products for your bunny.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       6. FEATURED PRODUCTS
+  ========================= -->
+  <section id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">BESTSELLERS 🔥</h2>
+        <p class="section-subtitle">Our most loved products by pet parents around the world</p>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card reveal reveal-delay-1">
+          <div class="product-img prod-grad-1">
+            <span class="product-badge badge-save">SAVE 37%</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+            <span class="product-img-emoji">🛏️</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Luxury Pet Bed — Ultra Comfort Memory Foam</div>
+            <div class="product-pricing">
+              <span class="price-current">$49.99</span>
+              <span class="price-old">$79.99</span>
+              <span class="price-save">Save $30!</span>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(this)">
+              <div class="ripple-container"></div>
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card reveal reveal-delay-2">
+          <div class="product-img prod-grad-2">
+            <span class="product-badge badge-new">NEW</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+            <span class="product-img-emoji">🎮</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Interactive Toy Bundle — 12-Piece Set</div>
+            <div class="product-pricing">
+              <span class="price-current">$29.99</span>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(this)">
+              <div class="ripple-container"></div>
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card reveal reveal-delay-3">
+          <div class="product-img prod-grad-3">
+            <span class="product-badge badge-save">SAVE 22%</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+            <span class="product-img-emoji">🍖</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Premium Pet Food — Grain-Free Formula</div>
+            <div class="product-pricing">
+              <span class="price-current">$34.99</span>
+              <span class="price-old">$44.99</span>
+              <span class="price-save">Save $10!</span>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(this)">
+              <div class="ripple-container"></div>
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card reveal reveal-delay-4">
+          <div class="product-img prod-grad-4">
+            <span class="product-badge badge-best">BESTSELLER</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Add to wishlist">♡</button>
+            <span class="product-img-emoji">✂️</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Grooming Kit Pro — Complete 8-Tool Set</div>
+            <div class="product-pricing">
+              <span class="price-current">$59.99</span>
+            </div>
+            <button class="add-cart-btn" onclick="addToCart(this)">
+              <div class="ripple-container"></div>
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       7. TRUST BADGES
+  ========================= -->
+  <section id="trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item reveal reveal-delay-1">
+          <span class="trust-icon">🚚</span>
+          <div class="trust-title">Free Shipping</div>
+          <div class="trust-desc">On all orders, no minimum purchase required</div>
+        </div>
+        <div class="trust-item reveal reveal-delay-2">
+          <span class="trust-icon">🔄</span>
+          <div class="trust-title">Easy Returns</div>
+          <div class="trust-desc">30-day hassle-free returns, no questions asked</div>
+        </div>
+        <div class="trust-item reveal reveal-delay-3">
+          <span class="trust-icon">💯</span>
+          <div class="trust-title">Quality Guaranteed</div>
+          <div class="trust-desc">Vet-approved products, safe for all pets</div>
+        </div>
+        <div class="trust-item reveal reveal-delay-4">
+          <span class="trust-icon">💬</span>
+          <div class="trust-title">24/7 Support</div>
+          <div class="trust-desc">Our team of pet lovers is always here for you</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       8. TESTIMONIALS
+  ========================= -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title">What Pet Parents Say 💬</h2>
+        <p class="section-subtitle">Real reviews from our happy community of 10,000+ pet lovers</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-quote">My dog absolutely loves the luxury bed! He sleeps all day on it and hasn't touched his old one since. Best purchase ever!</p>
+          <div class="test-author">
+            <div class="test-avatar avatar-s">S</div>
+            <div>
+              <div class="test-name">Sarah M.</div>
+              <div class="test-role">Dog Mom 🐶 · Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-quote">Best cat toys ever! My cats went crazy for the interactive bundle. Delivery was super fast and packaging was beautiful. 10/10!</p>
+          <div class="test-author">
+            <div class="test-avatar avatar-t">T</div>
+            <div>
+              <div class="test-name">Tom K.</div>
+              <div class="test-role">Cat Dad 🐱 · Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="test-stars">⭐⭐⭐⭐⭐</div>
+          <p class="test-quote">Amazing quality for rabbits — so hard to find good bunny products! AniimalCorner has everything and the quality is outstanding. Highly recommend!</p>
+          <div class="test-author">
+            <div class="test-avatar avatar-l">L</div>
+            <div>
+              <div class="test-name">Lisa R.</div>
+              <div class="test-role">Bunny Parent 🐰 · Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       9. NEWSLETTER
+  ========================= -->
+  <section id="newsletter">
+    <!-- Decorative paws -->
+    <div class="paw-bg paw-1">🐾</div>
+    <div class="paw-bg paw-2">🐾</div>
+    <div class="paw-bg paw-3">🐾</div>
+    <div class="paw-bg paw-4">🐾</div>
+    <div class="paw-bg paw-5">🐾</div>
+
+    <div class="container">
+      <div class="newsletter-inner reveal">
+        <h2 class="newsletter-title">Join the AniimalCorner Family! 🐾</h2>
+        <p class="newsletter-sub">
+          Get exclusive deals, pet care tips & new arrivals straight to your inbox.
+          Be the first to know about our biggest sales!
+        </p>
+        <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+          <input
+            type="email"
+            class="newsletter-input"
+            placeholder="Enter your email address..."
+            required
+            id="newsletter-email"
+            aria-label="Email address"
+          />
+          <button type="submit" class="newsletter-btn">Subscribe 🐾</button>
+        </form>
+        <p class="newsletter-fine">No spam. Unsubscribe anytime. Join 10,000+ pet parents.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       10. FOOTER
+  ========================= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Brand -->
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="display:inline-flex;margin-bottom:4px;">
+            <div class="logo-icon">🐾</div>
+            <span class="logo-text" style="color:white;">Aniimal<span>Corner</span></span>
+          </a>
+          <p class="footer-tagline">"Where Your Pets' Dreams Come True" — premium products curated with love for every pet parent.</p>
+          <div class="social-links">
+            <a class="social-link" href="#" aria-label="Instagram">📸</a>
+            <a class="social-link" href="#" aria-label="TikTok">🎵</a>
+            <a class="social-link" href="#" aria-label="Facebook">👍</a>
+            <a class="social-link" href="#" aria-label="Pinterest">📌</a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#categories">About Us</a></li>
+            <li><a href="#testimonials">Blog</a></li>
+            <li><a href="#newsletter">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Care -->
+        <div>
+          <div class="footer-col-title">Customer Care</div>
+          <ul class="footer-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Track My Order</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact Info -->
+        <div>
+          <div class="footer-col-title">Get In Touch</div>
+          <div class="contact-item">
+            <span class="ci-icon">📧</span>
+            <div>Email<br><a href="mailto:infos@aniimalcorner.com">infos@aniimalcorner.com</a></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <div>Location<br>Available Worldwide 🌍</div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🕐</span>
+            <div>Support Hours<br>Mon–Fri: 9AM – 6PM<br>Weekends: 10AM – 4PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2024 AniimalCorner. All rights reserved.</div>
+        <div class="footer-love">Made with <span>❤️</span> for pets</div>
+        <div class="payment-icons">
+          <span class="payment-icon">VISA</span>
+          <span class="payment-icon">MC</span>
+          <span class="payment-icon">AMEX</span>
+          <span class="payment-icon">PAYPAL</span>
+          <span class="payment-icon">STRIPE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+  <!-- ========================
+       JAVASCRIPT
+  ========================= -->
+  <script>
+    // ===========================
+    // NAVBAR SCROLL SHADOW
+    // ===========================
+    const navbar = document.getElementById('navbar');
+    const scrollTopBtn = document.getElementById('scroll-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+        scrollTopBtn.classList.add('visible');
+      } else {
+        navbar.classList.remove('scrolled');
+        scrollTopBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    // ===========================
+    // HAMBURGER MENU
+    // ===========================
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ===========================
+    // SCROLL REVEAL (IntersectionObserver)
+    // ===========================
+    const reveals = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ===========================
+    // ADD TO CART
+    // ===========================
+    let cartCount = 3;
+
+    function addToCart(btn) {
+      // Ripple effect
+      const rippleContainer = btn.querySelector('.ripple-container');
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple-effect');
+      const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+      ripple.style.width = ripple.style.height = diameter + 'px';
+      ripple.style.left = '50%';
+      ripple.style.top = '50%';
+      ripple.style.marginLeft = -(diameter / 2) + 'px';
+      ripple.style.marginTop = -(diameter / 2) + 'px';
+      rippleContainer.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+
+      // Button state
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<div class="ripple-container"></div>✅ Added!';
+      btn.classList.add('added');
+      btn.disabled = true;
+
+      // Update cart count
+      cartCount++;
+      document.getElementById('cart-count').textContent = cartCount;
+
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.classList.remove('added');
+        btn.disabled = false;
+      }, 1800);
+    }
+
+    // ===========================
+    // WISHLIST TOGGLE
+    // ===========================
+    function toggleWishlist(btn) {
+      btn.classList.toggle('active');
+      btn.textContent = btn.classList.contains('active') ? '❤️' : '♡';
+    }
+
+    // ===========================
+    // NEWSLETTER SUBSCRIBE
+    // ===========================
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      const btn = e.target.querySelector('.newsletter-btn');
+      const originalText = btn.textContent;
+
+      btn.textContent = '✅ Subscribed!';
+      btn.style.background = '#fff';
+      btn.style.color = '#4CAF50';
+      input.value = '';
+
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 3000);
+    }
+
+    // ===========================
+    // HERO EMOJI CYCLE (optional delight)
+    // ===========================
+    const heroEmojis = ['🐶', '🐱', '🐰', '🐾'];
+    let heroIdx = 0;
+    const centralEmoji = document.querySelector('.hero-central-emoji');
+
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % heroEmojis.length;
+      centralEmoji.style.transform = 'scale(0.7) rotate(-3deg)';
+      centralEmoji.style.opacity = '0';
+      setTimeout(() => {
+        centralEmoji.textContent = heroEmojis[heroIdx];
+        centralEmoji.style.transform = 'scale(1) rotate(3deg)';
+        centralEmoji.style.opacity = '1';
+        centralEmoji.style.transition = 'all 0.4s ease';
+      }, 250);
+    }, 3000);
+  </script>
+
+</body>
+</html>
